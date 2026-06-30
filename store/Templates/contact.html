@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyShop - Contact Us</title>
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #111;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav ul li a:hover {
+      color: yellow;
+    }
+
+    /* ===== HERO ===== */
+    .contact-hero {
+      background: #ffcc00;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .contact-hero h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .contact-hero p {
+      font-size: 18px;
+    }
+
+    /* ===== CONTACT CONTAINER ===== */
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    /* ===== FORM ===== */
+    .form-box {
+      background: white;
+      flex: 1;
+      min-width: 300px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-box h2 {
+      margin-bottom: 15px;
+    }
+
+    .form-box input,
+    .form-box textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .form-box button {
+      width: 100%;
+      padding: 10px;
+      background: #111;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .form-box button:hover {
+      background: #333;
+    }
+
+    /* ===== INFO BOX ===== */
+    .info-box {
+      background: white;
+      flex: 1;
+      min-width: 300px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .info-box h2 {
+      margin-bottom: 15px;
+    }
+
+    .info-box p {
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="logo">MyShop</div>
+{% load static %}
+
+<nav>
+  <ul>
+    <li><a href="{% url 'index' %}">Home</a></li>
+    <li><a href="{% url 'products' %}">Products</a></li>
+    <li><a href="{% url 'gallery' %}">Gallery</a></li>
+    <li><a href="{% url 'cart' %}">Cart</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+    <li><a href="{% url 'profile' %}">Profile</a></li>
+    <li><a href="{% url 'login' %}">Login</a></li>
+    <li><a href="{% url 'register' %}">Register</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+  </ul>
+</nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="contact-hero">
+  <h1>Contact Us</h1>
+  <p>We are here to help you anytime</p>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<div class="container">
+
+  <div class="contact-box">
+
+    <!-- FORM -->
+    <div class="form-box">
+      <h2>Send Message</h2>
+
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Subject">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- INFO -->
+    <div class="info-box">
+      <h2>Contact Info</h2>
+
+      <p><strong>Address:</strong> Gandhinagar, Gujarat, India</p>
+      <p><strong>Email:</strong> support@myshop.com</p>
+      <p><strong>Phone:</strong> +91 98765 43210</p>
+      <p><strong>Working Hours:</strong> Mon - Sat (9AM - 6PM)</p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2026 MyShop. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

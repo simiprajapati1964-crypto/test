@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyShop - Products</title>
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #111;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav ul li a:hover {
+      color: yellow;
+    }
+
+    /* ===== PAGE TITLE ===== */
+    .page-title {
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    .page-title h1 {
+      font-size: 32px;
+    }
+
+    .page-title p {
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* ===== FILTER BAR ===== */
+    .filter-bar {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filter-bar select {
+      padding: 8px;
+      margin: 5px;
+    }
+
+    /* ===== PRODUCTS GRID ===== */
+    .container {
+      padding: 20px;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      width: 220px;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .card button {
+      background: #111;
+      color: white;
+      border: none;
+      padding: 8px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background: #333;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="logo">MyShop</div>
+
+  {% load static %}
+
+<nav>
+  <ul>
+    <li><a href="{% url 'index' %}">Home</a></li>
+    <li><a href="{% url 'products' %}">Products</a></li>
+    <li><a href="{% url 'gallery' %}">Gallery</a></li>
+    <li><a href="{% url 'cart' %}">Cart</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+    <li><a href="{% url 'profile' %}">Profile</a></li>
+    <li><a href="{% url 'login' %}">Login</a></li>
+    <li><a href="{% url 'register' %}">Register</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+  </ul>
+</nav>
+</header>
+
+<!-- ===== PAGE TITLE ===== -->
+<section class="page-title">
+  <h1>All Products</h1>
+  <p>Browse all available products</p>
+</section>
+
+<!-- ===== FILTER BAR ===== -->
+<div class="filter-bar">
+  <select>
+    <option>All Categories</option>
+    <option>Electronics</option>
+    <option>Fashion</option>
+    <option>Home</option>
+  </select>
+
+  <select>
+    <option>Sort By</option>
+    <option>Low to High</option>
+    <option>High to Low</option>
+    <option>Newest</option>
+  </select>
+</div>
+
+<!-- ===== PRODUCTS ===== -->
+<div class="container">
+
+    </div>
+    <!-- ===== PRODUCTS ===== -->
+<div class="container">
+
+  <div class="product-grid">
+
+    {% for product in products %}
+    <div class="card">
+
+      {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% else %}
+      <img src="https://via.placeholder.com/220" alt="No Image">
+      {% endif %}
+
+      <h3>{{ product.name }}</h3>
+
+      <div class="price">₹{{ product.price }}</div>
+
+      <p>{{ product.description|truncatewords:10 }}</p>
+
+      <button>Add to Cart</button>
+
+    </div>
+    {% empty %}
+
+    <div style="text-align:center; width:100%;">
+      <h2>No Products Available</h2>
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2026 MyShop. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

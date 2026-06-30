@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            background:#f4f6f9;
+        }
+
+        /* Header */
+        header{
+            background:#198754;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        header h1{
+            font-size:32px;
+            margin-bottom:5px;
+        }
+
+        /* Main Content */
+        .container{
+            flex:1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .thank-you-card{
+            background:white;
+            width:100%;
+            max-width:700px;
+            text-align:center;
+            padding:50px 30px;
+            border-radius:12px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .success-icon{
+            width:100px;
+            height:100px;
+            line-height:100px;
+            margin:0 auto 20px;
+            border-radius:50%;
+            background:#198754;
+            color:white;
+            font-size:50px;
+            font-weight:bold;
+        }
+
+        .thank-you-card h2{
+            color:#198754;
+            font-size:32px;
+            margin-bottom:15px;
+        }
+
+        .thank-you-card p{
+            color:#555;
+            font-size:18px;
+            line-height:1.6;
+            margin-bottom:20px;
+        }
+
+        .btn-home{
+            display:inline-block;
+            background:#0d6efd;
+            color:white;
+            text-decoration:none;
+            padding:12px 25px;
+            border-radius:6px;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        .btn-home:hover{
+            background:#0b5ed7;
+        }
+
+        /* Footer */
+        footer{
+            background:#212529;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+        @media(max-width:768px){
+            .thank-you-card{
+                padding:30px 20px;
+            }
+
+            .thank-you-card h2{
+                font-size:26px;
+            }
+
+            .thank-you-card p{
+                font-size:16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Store</h1>
+        <p>Your Trusted Online Shopping Destination</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="thank-you-card">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h2>Order Confirmed!</h2>
+
+            <p>
+                Thank you for shopping with us. Your order has been
+                placed successfully and is now being processed.
+            </p>
+
+            <p>
+                You will receive an order confirmation email shortly
+                with details about your purchase and delivery status.
+            </p>
+
+            <p>
+                We appreciate your business and look forward to
+                serving you again.
+            </p>
+
+            <a href="{% url 'store' %}" class="btn-home">
+                Continue Shopping
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Store. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

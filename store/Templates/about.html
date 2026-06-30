@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyShop - About Us</title>
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #111;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav ul li a:hover {
+      color: yellow;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .about-hero {
+      background: #ffcc00;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .about-hero h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .about-hero p {
+      font-size: 18px;
+    }
+
+    /* ===== ABOUT CONTENT ===== */
+    .container {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .about-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      line-height: 1.6;
+    }
+
+    .about-box h2 {
+      margin-bottom: 10px;
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+      justify-content: center;
+    }
+
+    .feature-card {
+      background: white;
+      width: 250px;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="logo">MyShop</div>
+
+ {% load static %}
+
+<nav>
+  <ul>
+    <li><a href="{% url 'index' %}">Home</a></li>
+    <li><a href="{% url 'products' %}">Products</a></li>
+    <li><a href="{% url 'gallery' %}">Gallery</a></li>
+    <li><a href="{% url 'cart' %}">Cart</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+    <li><a href="{% url 'profile' %}">Profile</a></li>
+    <li><a href="{% url 'login' %}">Login</a></li>
+    <li><a href="{% url 'register' %}">Register</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+  </ul>
+</nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="about-hero">
+  <h1>About MyShop</h1>
+  <p>Your trusted online shopping destination</p>
+</section>
+
+<!-- ===== CONTENT ===== -->
+<div class="container">
+
+  <div class="about-box">
+    <h2>Who We Are</h2>
+    <p>
+      MyShop is a modern e-commerce platform offering high-quality products at affordable prices.
+      We aim to provide the best online shopping experience with fast delivery, secure payments,
+      and excellent customer support.
+    </p>
+  </div>
+
+  <!-- ===== FEATURES ===== -->
+  <div class="features">
+
+    <div class="feature-card">
+      <h3>🚚 Fast Delivery</h3>
+      <p>We deliver products quickly across all regions.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>💳 Secure Payment</h3>
+      <p>100% safe and secure payment methods.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>📞 24/7 Support</h3>
+      <p>We are always here to help you anytime.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2026 MyShop. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
